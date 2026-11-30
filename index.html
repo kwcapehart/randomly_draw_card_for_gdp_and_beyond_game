@@ -101,9 +101,99 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; }
   }
+
+  .info-button {
+    position: fixed;
+    z-index: 10;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    border: 1px solid #bcb9b3;
+    background: #fff;
+    color: #303030;
+    border-radius: 100px;
+    padding: 9px 15px;
+    font: 600 14px/1.2 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+  }
+  .info-button:hover { border-color: #4d4d4d; background: #f1f0ec; }
+  .info-button:focus-visible, .close-button:focus-visible, .info-dialog a:focus-visible {
+    outline: 3px solid #245e9b;
+    outline-offset: 3px;
+  }
+  .info-dialog {
+    width: min(680px, calc(100% - 32px));
+    max-width: 680px;
+    max-height: min(85vh, 760px);
+    max-height: min(85dvh, 760px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #d8d6d1;
+    border-radius: 13px;
+    background: #fff;
+    color: #242424;
+    box-shadow: 0 18px 65px #0003;
+    overflow: hidden;
+  }
+  .info-dialog::backdrop { background: rgb(17 20 26 / 55%); }
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 24px 14px;
+    gap: 18px;
+    border-bottom: 1px solid #e6e4e0;
+  }
+  .dialog-header h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+  .close-button {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d3d0ca;
+    border-radius: 50%;
+    background: #fff;
+    color: #303030;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .close-button:hover { background: #f1f0ec; }
+  .dialog-body {
+    overflow-y: auto;
+    max-height: calc(min(85dvh, 760px) - 73px);
+    padding: 20px 24px 27px;
+    font-size: 16px;
+    line-height: 1.65;
+    overscroll-behavior: contain;
+  }
+  .dialog-body p { margin: 0 0 1.2em; }
+  .dialog-body p:last-child { margin-bottom: 0; }
+  .dialog-body a { color: #164e86; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .dialog-body a:hover { color: #092e54; }
+  body.info-open { overflow: hidden; }
+  @media (max-width: 480px) {
+    .info-button { top: 12px; right: 12px; padding: 8px 12px; }
+    .dialog-header { padding: 14px 16px 12px; }
+    .dialog-body { padding: 17px 16px 24px; font-size: 15px; line-height: 1.6; }
+  }
+  @media (max-height: 580px) {
+    main { padding-top: 65px; }
+    .info-dialog { max-height: 92vh; max-height: 92dvh; }
+    .dialog-body { max-height: calc(92dvh - 69px); }
+  }
 </style>
 </head>
 <body>
+  <button class="info-button" id="info-open" type="button" aria-haspopup="dialog" aria-controls="info-dialog">ⓘ Info</button>
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-header">
+      <h2 id="info-title">About these cards</h2>
+      <button class="close-button" id="info-close" type="button" aria-label="Close information">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p>Each time a visitor loads this website, it shows one card randomly selected from a set of 40 cards. Each card has an event that could affect Gross Domestic Product or other measures of economic growth and development. No rights are reserved to the images on these cards, which are all from Flaticon and licensed under its “free” <a href="https://www.flaticon.com/legal#:~:text=License%20Agreement%20for%20Flaticon%20Content" target="_blank" rel="noopener noreferrer">CC BY-like license</a>, but all other aspects are hereby <strong>shared under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY-NC-SA</a> license.</strong> See the article that accompanies these cards for more on them and the associated activity.</p>
+      <p><strong>These cards and the associated activity were loosely inspired by “Growth quartets: A card game about GDP”</strong> from <em>Endlich Wachstum – Bildungsmaterialen für eine sozial-ökologische transformation</em>. That game was provided under a CC BY-NC-SA license by FairBindung and <em>Konzeptwerk Neue Ökonomie</em> with images by Philipp Striegler. Note that we have adopted the same Creative Commons license when sharing our cards. For an English-language version of instructions for their German-language game, see <a href="https://www.endlich-wachstum.de/wp-content/uploads/2016/02/Chapter1-Growth_quartets1.pdf" target="_blank" rel="noopener noreferrer">https://www.endlich-wachstum.de/wp-content/uploads/2016/02/Chapter1-Growth_quartets1.pdf</a>. For the cards used in their game, which are in German, see <a href="https://web.archive.org/web/20241006111905/https://endlich-wachstum.de/kapitel/grundlagen/methode/wachstumsquartett-arbeitmaterial-fehlt/" target="_blank" rel="noopener noreferrer">https://web.archive.org/web/20241006111905/https://endlich-wachstum.de/kapitel/grundlagen/methode/wachstumsquartett-arbeitmaterial-fehlt/</a> or <a href="https://endlich-wachstum.de/method/wachstumsquartett/" target="_blank" rel="noopener noreferrer">https://endlich-wachstum.de/method/wachstumsquartett/</a>. An English-language translation of their cards can be found at <a href="https://tinyurl.com/2hvx8snm" target="_blank" rel="noopener noreferrer">https://tinyurl.com/2hvx8snm</a>.</p>
+    </div>
+  </dialog>
   <main>
     <h1>Here's your randomly selected card:</h1>
     <article class="card" aria-labelledby="card-event">
@@ -136,6 +226,23 @@
     image.alt = selected.alt;
     image.src = selected.image;
     document.getElementById('card-credit').textContent = selected.credit;
+    const openInfo = document.getElementById('info-open');
+    const closeInfo = document.getElementById('info-close');
+    const infoDialog = document.getElementById('info-dialog');
+
+    openInfo.addEventListener('click', () => {
+      infoDialog.showModal();
+      document.body.classList.add('info-open');
+      closeInfo.focus();
+    });
+    closeInfo.addEventListener('click', () => infoDialog.close());
+    infoDialog.addEventListener('close', () => {
+      document.body.classList.remove('info-open');
+      openInfo.focus();
+    });
+    infoDialog.addEventListener('click', event => {
+      if (event.target === infoDialog) infoDialog.close();
+    });
   </script>
 </body>
 </html>
